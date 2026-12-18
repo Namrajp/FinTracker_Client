@@ -2,6 +2,7 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { CustomInput } from "./CustomInput";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 export const SignupForm = () => {
   const [form, setForm] = useState({});
@@ -49,6 +50,10 @@ export const SignupForm = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
     console.log(form);
+    const { confirmPassword, ...rest } = form;
+    if (confirmPassword != rest.password) {
+      return toast.error("Passwords donot match");
+    }
   };
   return (
     <div className="border rounded p-4">
