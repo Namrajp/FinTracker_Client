@@ -27,3 +27,13 @@ export const postNewUser = (data) => {
   };
   return apiProcessor(obj);
 };
+
+// login user
+export const loginUser = (data) => {
+  const obj = {
+    method: "post",
+    url: rootApiEp + "/users/login",
+    data,
+  };
+  return apiProcessor(obj);
+};

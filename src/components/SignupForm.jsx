@@ -4,33 +4,36 @@ import { CustomInput } from "./CustomInput";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import { postNewUser } from "../helpers/axiosHelper";
+
 export const SignupForm = () => {
   const [form, setForm] = useState({});
 
   const fields = [
     {
-      label: "name",
+      label: "Name",
       name: "name",
       type: "text",
       required: true,
       placeholder: "Enter name",
     },
+
     {
-      label: "password",
+      label: "Email",
+      name: "email",
+      type: "email",
+      required: true,
+      placeholder: "Enter email",
+    },
+
+    {
+      label: "Password",
       name: "password",
       type: "password",
       required: true,
       placeholder: "Enter password",
     },
     {
-      label: "email",
-      name: "email",
-      type: "email",
-      required: true,
-      placeholder: "Enter email",
-    },
-    {
-      label: "confirmPassword",
+      label: "Confirm Password",
       name: "confirmPassword",
       type: "password",
       required: true,
@@ -40,7 +43,7 @@ export const SignupForm = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    console.log(name, value);
+    // console.log(name, value);
     setForm({
       ...form,
       [name]: value,
@@ -57,10 +60,13 @@ export const SignupForm = () => {
     }
 
     // const data = await postNewUser(rest);
-    const { status, message } = await postNewUser(testRest);
+    const { status, message, user } = await postNewUser(testRest);
     // toast.success(message) or toast.error(message)
+    user.password = undefined;
+
     if (status === "success") {
-      toast[status](message);
+      toast[status](message, user);
+      console.log(user);
       setForm({});
     }
   };
@@ -74,9 +80,10 @@ export const SignupForm = () => {
             {...input}
             value={form[input.name] ?? ""}
             onChange={handleChange}
+            className="mb-4"
           />
         ))}
-        <Button variant="primary" type="submit">
+        <Button variant="primary" type="submit" className="w-100">
           Submit
         </Button>
       </Form>
