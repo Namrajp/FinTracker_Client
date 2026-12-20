@@ -10,7 +10,7 @@ to private pages.
 
 ## Fundamental of Context API
 
-###Create it at Top main.jsx -
+### Create it at Top main.jsx -
 ` export const UserContext = createContext(null)
 `
 ### Wrap the other Components with it

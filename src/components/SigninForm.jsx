@@ -5,8 +5,10 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 
 import { loginUser } from "../helpers/axiosHelper";
+import { useUser } from "../context/UserContext"
 
 export const SigninForm = () => {
+  const { user, setUser } = useUser();
   const [form, setForm] = useState({});
 
   const fields = [
@@ -40,12 +42,13 @@ export const SigninForm = () => {
     event.preventDefault();
 
     // const data = await postNewUser(rest);
-    const { status, message, user, accessJWT } = await loginUser(form);
-    console.log(user, accessJWT); /// accessJWT IS undefined
+    const { status, message, user:loggedInUser , accessJWT } = await loginUser(form);
+    console.log(loggedInUser, accessJWT); /// accessJWT IS undefined
     // toast.success(message) or toast.error(message)
 
-    if (status === "success") {
-      toast[status](message);
+    if (status === 200) {
+      toast.success(message);
+      setUser(loggedInUser);
       setForm({});
     }
   };
