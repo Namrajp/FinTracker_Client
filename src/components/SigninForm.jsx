@@ -51,7 +51,7 @@ export const SigninForm = () => {
   };
   return (
     <div
-      className="border rounded p-4 m-auto m-auto"
+      className="border rounded p-4 m-auto"
       style={{ maxWidth: 450 + "px" }}
     >
       <h3>Please Log in to see the Dashboard</h3>
