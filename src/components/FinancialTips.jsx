@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-
+import {useContext} from "react";
+import {UserContext} from "../main"
 const financialTips = [
   {
     tip: "Investing",
@@ -69,6 +70,11 @@ const FinancialTips = () => {
       );
     }, 3000);
   }, []);
+
+  const useUser = () => useContext(UserContext);
+  const data = useUser()
+  console.log(data)
+
   return (
     <div
       className="d-flex flex-column justify-content-center"
