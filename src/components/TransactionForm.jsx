@@ -1,6 +1,7 @@
 import React from 'react'
 import { Button, Form } from 'react-bootstrap';
 import { CustomInput } from './CustomInput';
+import useForm from '../hooks/useForm';
 
 const initialState = {
     type: "",
@@ -10,14 +11,10 @@ const initialState = {
 };
 
 export const TransactionForm = () => {
+      const { form, setForm, handleChange} = useForm({initialState})
+
     const fields = [
-        {
-      label: "Type",
-      name: "type",
-      type: "text",
-      required: true,
-      placeholder: "",
-    },
+
     {
       label: "Title",
       name: "title",
@@ -49,12 +46,29 @@ export const TransactionForm = () => {
     console.log(form);
    }
   return (
+
      <div
       className="border rounded p-4"
     >
       <h3>Add new Transaction</h3>
-      <Form onSubmit={handleSubmit}>
+    
+     <Form onSubmit={handleSubmit}>
+
+        <Form.Group className="mb-3">
+
+          <Form.Label>Type</Form.Label>
+
+          <Form.Select name="type" onChange={handleChange} required>
+            <option value="">-- Select  --</option>
+            <option value="income">Income</option>
+            <option value="expenses">Expenses</option>
+          </Form.Select>
+
+        </Form.Group>
+
         {fields.map((input) => (
+
+
           <CustomInput
             key={input.name}
             {...input}
