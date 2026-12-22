@@ -6,6 +6,8 @@ import { SignUp } from "./pages/SignUp";
 import { Dashboard } from "./pages/Dashboard";
 import { Transaction } from "./pages/Transaction";
 import { Auth } from "./auth/Auth"
+import { DefaultLayout } from "./components/layout/DefaultLayout"
+
 const financialTips = [
   {
     tip: "Investing",
@@ -68,8 +70,12 @@ function App() {
   return (
     <div className="wrapper">
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/signup" element={<SignUp />} />
+        <Route path="/" element={<DefaultLayout />}>
+
+            <Route index element={<Login />} />
+            <Route path="signup" element={<SignUp />} />
+
+        </Route>
         <Route path="/dashboard" element={
           <Auth>
             <Dashboard />

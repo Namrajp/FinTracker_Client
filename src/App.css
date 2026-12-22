@@ -3,3 +3,8 @@
   background: #000;
   color: rgb(194, 191, 191);
 }
+
+.main {
+  min-height: calc(100vh - 130px);
+
+}

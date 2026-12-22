@@ -49,7 +49,10 @@ export const SigninForm = () => {
     if (status === 200) {
       toast.success(message);
       setUser(loggedInUser);
-      setForm({});
+      localStorage.setItem("accessJWT", accessJWT);
+            // localStorage.setItem("userInfo", JSON.stringify(loggedInUser));
+
+      // setForm({});
     }
   };
   return (
