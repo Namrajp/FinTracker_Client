@@ -1,13 +1,20 @@
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { CustomInput } from "./CustomInput";
-import { useState } from "react";
+// import { useState } from "react";
 import { toast } from "react-toastify";
 import { postNewUser } from "../helpers/axiosHelper";
+import useForm from "../hooks/useForm";
 
+const initialState = {
+ name: "",
+ email: "",
+ password: "",
+ confirmPassword: "",
+}
 export const SignupForm = () => {
-  const [form, setForm] = useState({});
-
+  const { form, setForm, handleChange} = useForm({initialState})
+  // const [form, setForm] = useState({});
   const fields = [
     {
       label: "Name",
@@ -15,6 +22,7 @@ export const SignupForm = () => {
       type: "text",
       required: true,
       placeholder: "Enter name",
+      value: form.name
     },
 
     {
@@ -23,6 +31,7 @@ export const SignupForm = () => {
       type: "email",
       required: true,
       placeholder: "Enter email",
+      value: form.email
     },
 
     {
@@ -31,6 +40,7 @@ export const SignupForm = () => {
       type: "password",
       required: true,
       placeholder: "Enter password",
+      value: form.password
     },
     {
       label: "Confirm Password",
@@ -38,17 +48,18 @@ export const SignupForm = () => {
       type: "password",
       required: true,
       placeholder: "Re-enter password",
+      value: form.confirmPassword
     },
   ];
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    // console.log(name, value);
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
+  // const handleChange = (e) => {
+  //   const { name, value } = e.target;
+  //   // console.log(name, value);
+  //   setForm({
+  //     ...form,
+  //     [name]: value,
+  //   });
+  // };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -62,13 +73,15 @@ export const SignupForm = () => {
     // const data = await postNewUser(rest);
     const { status, message, user } = await postNewUser(testRest);
     // toast.success(message) or toast.error(message)
-    user.password = undefined;
-
-    if (status === "success") {
-      toast[status](message, user);
-      console.log(user);
-      setForm({});
-    }
+    
+    status === 'success' && setForm(initialState)
+    // if (status === "success") {
+    //   toast[status](message);
+    //   user.password = undefined;
+    //   console.log(user);
+    //   setForm({initialState});
+    //   console.log(form);
+    // }
   };
   return (
     <div className="border rounded p-4">

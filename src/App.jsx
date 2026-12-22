@@ -74,6 +74,9 @@ function App() {
 
             <Route index element={<Login />} />
             <Route path="signup" element={<SignUp />} />
+                        <Route path="dashboard" element={<Dashboard />} />
+            <Route path="transaction" element={<Transaction />} />
+
 
         </Route>
         <Route path="/dashboard" element={

@@ -6,10 +6,17 @@ import { toast } from "react-toastify";
 
 import { loginUser } from "../helpers/axiosHelper";
 import { useUser } from "../context/UserContext"
+import useForm from "../hooks/useForm";
 
+const initialState = {
+  email: "",
+  password: ""
+}
 export const SigninForm = () => {
-  const { user, setUser } = useUser();
-  const [form, setForm] = useState({});
+    const { form, setForm, handleChange} = useForm({initialState})
+
+  // const { user, setUser } = useUser();
+  // const [form, setForm] = useState({});
 
   const fields = [
     {
@@ -18,6 +25,7 @@ export const SigninForm = () => {
       type: "email",
       required: true,
       placeholder: "Enter email",
+      value: form.email,
     },
 
     {
@@ -26,17 +34,10 @@ export const SigninForm = () => {
       type: "password",
       required: true,
       placeholder: "Enter password",
+      value: form.password
     },
   ];
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    // console.log(name, value);
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
