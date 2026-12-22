@@ -9,7 +9,7 @@ export const Header = () => {
   return (
     <Navbar expand="lg" variant='dark' className="bg-body-dark">
       <Container>
-        <Navbar.Brand href="#home"><MdOutlineDashboardCustomize style={{ marginRight: 5+"px"}}/>FT</Navbar.Brand>
+        <Link to="/" className='nav-link'><MdOutlineDashboardCustomize />FT</Link>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ms-auto">

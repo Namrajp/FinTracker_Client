@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { FaMoneyCheckAlt } from "react-icons/fa";
+import { GiTakeMyMoney } from "react-icons/gi";
 const financialTips = [
   {
     tip: "Investing",
@@ -77,7 +78,7 @@ const FinancialTips = () => {
       className="d-flex flex-column justify-content-center"
       style={{ minHeight: "100%" }}
     > <div className="mb-5">
-        <FaMoneyCheckAlt className="text-warning" style={{ fontSize: 150+"px"}}/>
+        <GiTakeMyMoney className="text-success" style={{ fontSize: 150+"px"}}/>
         <div>Watch your money grow</div>
     </div>
       <h4>{tip}</h4>
