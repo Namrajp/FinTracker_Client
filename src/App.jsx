@@ -69,11 +69,22 @@ const financialTips = [
   },
 ];
 function App() {
+
   toast.success("Wow so easy!");
-  const { user } = useUser();
+
+  const { user, setUser } = useUser();
+
   useEffect(() => {
-    !user._id && autoLogin()
+    !user._id && updateUser()
   }, [user._id])
+
+ 
+  const updateUser = async () => {
+    const user = await  autoLogin()
+    console.log(user);
+    
+  }
+
   return (
     <div className="wrapper">
       <Routes>

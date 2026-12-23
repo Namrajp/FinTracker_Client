@@ -5,9 +5,9 @@ export const autoLogin = async() => {
     if (accessJWT) {
         // call api to get user
 
-        const response = await getUser();
-        console.log(response);
-        
+        const {status, user} = await getUser();
+        // console.log(response);
+        return status === 'success' ? user: {}
         // mount user in the state  // as soon as app renders. in useEffect in app comp
     }
 }
