@@ -7,6 +7,9 @@ import { Dashboard } from "./pages/Dashboard";
 import { Transaction } from "./pages/Transaction";
 import { Auth } from "./auth/Auth"
 import { DefaultLayout } from "./components/layout/DefaultLayout"
+import { autoLogin } from "./util/users";
+import { useUser } from "./context/UserContext";
+import { useEffect } from "react";
 
 const financialTips = [
   {
@@ -67,6 +70,10 @@ const financialTips = [
 ];
 function App() {
   toast.success("Wow so easy!");
+  const { user } = useUser();
+  useEffect(() => {
+    !user._id && autoLogin()
+  }, [user._id])
   return (
     <div className="wrapper">
       <Routes>

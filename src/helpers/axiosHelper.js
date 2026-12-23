@@ -1,12 +1,16 @@
 import axios from "axios";
 const rootApiEp = "http://localhost:8000/api/v1";
 
-const apiProcessor = async ({ method, url, data }) => {
+const getAccessJWT = () => {
+  return localStorage.getItem("accessJWT");
+}
+const apiProcessor = async ({ method, url, data, headers }) => {
   try {
     const response = await axios({
       method,
       url,
       data,
+      headers
     });
 
     return response.data;
@@ -22,7 +26,7 @@ const apiProcessor = async ({ method, url, data }) => {
 export const postNewUser = (data) => {
   const obj = {
     method: "post",
-    url: rootApiEp + "/users",
+    url: rootApiEp + "/users",  
     data,
   };
   return apiProcessor(obj);
@@ -37,3 +41,28 @@ export const loginUser = (data) => {
   };
   return apiProcessor(obj);
 };
+
+// get user profile
+
+export const getUser = () => {
+  const obj = {
+    method: "get",
+    url: rootApiEp + "/users",  ///:8000/api/v1";
+    headers: {
+      Authorization: getAccessJWT()
+    },
+  };
+  return apiProcessor(obj);
+};
+
+// post new transaction
+export const postNewTransaction = (data) => {
+  const obj = {
+    method: "post",
+    url: rootApiEp + "/transactions",
+    data,
+  };
+  return apiProcessor(obj);
+};
+
+// ### transaction api calls
