@@ -23,7 +23,7 @@ export const SigninForm = () => {
   useEffect(()=> {
         user?._id && navigate("/dashboard");
 
-  }, [user?._id])
+  }, [user?._id, navigate])
   const fields = [
     {
       label: "Email",
@@ -49,10 +49,15 @@ export const SigninForm = () => {
     event.preventDefault();
 
     // const data = await postNewUser(rest);
-    const { status, message, user:loggedInUser , accessJWT } = await loginUser(form);
-    console.log(loggedInUser, accessJWT); /// accessJWT IS undefined
+    const pendingResp =  loginUser(form);
+    // console.log(loggedInUser, accessJWT); /// accessJWT IS undefined
     // toast.success(message) or toast.error(message)
 
+        toast.promise(pendingResp, {
+          pending: "please wait ...",
+        });
+        
+        const{ status, message, user:loggedInUser , accessJWT } = await pendingResp;
     if (status === 200) {
       toast.success(message);
       setUser(loggedInUser);

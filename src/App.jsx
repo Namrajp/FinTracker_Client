@@ -70,7 +70,7 @@ const financialTips = [
 ];
 function App() {
 
-  // toast.success("Wow so easy!");
+  // toast.success("Wow so easy!"); // cause error app comp try to update before render
 
   const { user } = useUser();
 
@@ -92,25 +92,21 @@ function App() {
 
             <Route index element={<Login />} />
             <Route path="signup" element={<SignUp />} />
-                        <Route path="dashboard" element={<Dashboard />} />
-            <Route path="transaction" element={<Transaction />} />
 
+            <Route path="/dashboard" element={
+              <Auth>
+                <Dashboard />
+              </Auth>
 
-        </Route>
-        <Route path="/dashboard" element={
-          <Auth>
-            <Dashboard />
+              } />
+            <Route path="/transaction" element={
+              <Auth>
+                <Transaction />
+              </Auth>
 
-          </Auth>
+              } />
+      </Route>
 
-          } />
-        <Route path="/transaction" element={
-          <Auth>
-
-            <Transaction />
-          </Auth>
-
-          } />
       </Routes>
       <ToastContainer />
     </div>

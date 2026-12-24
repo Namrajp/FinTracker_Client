@@ -18,6 +18,7 @@ export const Header = () => {
     localStorage.removeItem("accessJWT");
     // 2. Reset user object from the state
   setUser({});
+  
 // 2. Redirect user to login page
   }
   return (
@@ -35,13 +36,13 @@ export const Header = () => {
             <Nav.Link as={Link} to="/" className='nav-link' onClick={handleOnLogout}><ImExit style={{ marginRight: 5+"px"}}/>Logout</Nav.Link>
 
             </>
-            ) : (
+             ) : ( 
             <>
                 <Nav.Link as={Link} to="/signup" className='nav-link'><ImExit style={{ marginRight: 5+"px"}}/>Signup</Nav.Link>
                 <Nav.Link as={Link} to="/" className='nav-link'><FaSignInAlt style={{ marginRight: 5+"px"}}/>Login</Nav.Link>
             </>
-            )
-          }
+             )
+          } 
 
           </Nav>
         </Navbar.Collapse>
