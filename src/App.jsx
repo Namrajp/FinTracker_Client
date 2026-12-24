@@ -70,9 +70,9 @@ const financialTips = [
 ];
 function App() {
 
-  toast.success("Wow so easy!");
+  // toast.success("Wow so easy!");
 
-  const { user, setUser } = useUser();
+  const { user } = useUser();
 
   useEffect(() => {
     !user._id && updateUser()
@@ -81,7 +81,7 @@ function App() {
  
   const updateUser = async () => {
     const user = await  autoLogin()
-    console.log(user);
+    // console.log(user);
     
   }
 

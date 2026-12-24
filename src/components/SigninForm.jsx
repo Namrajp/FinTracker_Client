@@ -1,23 +1,29 @@
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { CustomInput } from "./CustomInput";
-import { useState } from "react";
+import { useEffect } from "react";
 import { toast } from "react-toastify";
 
 import { loginUser } from "../helpers/axiosHelper";
 import { useUser } from "../context/UserContext"
 import useForm from "../hooks/useForm";
+import { useNavigate } from "react-router-dom";
 
 const initialState = {
   email: "",
   password: ""
 }
 export const SigninForm = () => {
-    const { form, setForm, handleChange} = useForm({initialState})
+  const navigate = useNavigate();
+  const { user, setUser } = useUser();
+    const { form, handleChange} = useForm({initialState})
 
-  // const { user, setUser } = useUser();
   // const [form, setForm] = useState({});
 
+  useEffect(()=> {
+        user?._id && navigate("/dashboard");
+
+  }, [user?._id])
   const fields = [
     {
       label: "Email",
@@ -49,10 +55,9 @@ export const SigninForm = () => {
 
     if (status === 200) {
       toast.success(message);
-      // setUser(loggedInUser);
+      setUser(loggedInUser);
       localStorage.setItem("accessJWT", accessJWT);
             // localStorage.setItem("userInfo", JSON.stringify(loggedInUser));
-
       // setForm({});
     }
   };
