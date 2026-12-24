@@ -49,12 +49,20 @@ export const SigninForm = () => {
     event.preventDefault();
 
     // const data = await postNewUser(rest);
-    const pendingResp =  loginUser(form);
+    // const pendingResp =  loginUser(form);
+
     // console.log(loggedInUser, accessJWT); /// accessJWT IS undefined
     // toast.success(message) or toast.error(message)
 
-        toast.promise(pendingResp, {
+    const responsePromise = Promise.all([
+  loginUser(form),
+  new Promise((resolve) => setTimeout(resolve, 2500)),
+]).then(([response]) => response);
+
+       const pendingResp = await toast.promise(responsePromise, {
           pending: "please wait ...",
+            success: "Login successful",
+            error: "Login failed",
         });
         
         const{ status, message, user:loggedInUser , accessJWT } = await pendingResp;
