@@ -61,6 +61,9 @@ export const postNewTransaction = (data) => {
     method: "post",
     url: rootApiEp + "/transactions",
     data,
+    headers: {
+      Authorization: getAccessJWT()
+    },
   };
   return apiProcessor(obj);
 };

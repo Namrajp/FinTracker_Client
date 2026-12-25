@@ -9,7 +9,7 @@ const initialState = {
     type: "",
     title: "",
     amount: "",
-    tdate: "",
+    tDate: "",
 };
 
 export const TransactionForm = () => {
@@ -36,10 +36,10 @@ export const TransactionForm = () => {
     },
         {
       label: "Transaction Date",
-      name: "tdate",
+      name: "tDate",
       type: "date",
       required: true,
-      value: form.tdate,
+      value: form.tDate,
     },
   ];
 
@@ -47,11 +47,11 @@ export const TransactionForm = () => {
    const handleSubmit = async (event) => {
     event.preventDefault();
     // console.log(form);'
-    const pending = await postNewTransaction(form);
-    toast.promise(pending, {
-      pending: "please wait ...",
-    })
-    const {status, message} = await pending;
+    // const pending = await postNewTransaction(form);
+    // toast.promise(pending, {
+    //   pending: "please wait ...",
+    // })
+    const {status, message} = await postNewTransaction(form);
     toast[status](message)
 
     status === 'success' && setForm(initialState)

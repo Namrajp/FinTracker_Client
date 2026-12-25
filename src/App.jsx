@@ -81,8 +81,7 @@ function App() {
  
   const updateUser = async () => {
     const user = await  autoLogin()
-    // console.log(user);
-    
+    // console.log(user);  
   }
 
   return (
