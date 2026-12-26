@@ -68,4 +68,14 @@ export const postNewTransaction = (data) => {
   return apiProcessor(obj);
 };
 
-// ### transaction api calls
+// ### get all transactions of one user api calls
+export const fetchTransactions = () => {
+  const obj = {
+    method: "get",
+    url: rootApiEp + "/transactions",
+    headers: {
+      Authorization: getAccessJWT()
+    },
+  };
+  return apiProcessor(obj);
+};
