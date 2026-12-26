@@ -13,7 +13,7 @@ This document explains step by step guide for developer to develop a solution or
 
 ## Auto-Login
 
-    - check if `accessJWT` exit, if so, call getUser api to get user, else do nothing.
+    - check if `accessJWT` exist, if so, call getUser api to get user, else do nothing.
     - mount user in the state
     - redirect to dashboard
 ## Transaction API

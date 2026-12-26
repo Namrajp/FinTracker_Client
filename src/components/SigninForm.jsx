@@ -7,13 +7,17 @@ import { toast } from "react-toastify";
 import { loginUser } from "../helpers/axiosHelper";
 import { useUser } from "../context/UserContext"
 import useForm from "../hooks/useForm";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const initialState = {
   email: "",
   password: ""
 }
 export const SigninForm = () => {
+  const location = useLocation()
+  // console.log(location);
+  
+  const goTo = location?.state?.from?.pathname || "/dashboard"
   const navigate = useNavigate();
   const { user, setUser } = useUser();
     const { form, handleChange} = useForm({initialState})
@@ -21,9 +25,9 @@ export const SigninForm = () => {
   // const [form, setForm] = useState({});
 
   useEffect(()=> {
-        user?._id && navigate("/dashboard");
+        user?._id && navigate(goTo);
 
-  }, [user?._id, navigate])
+  }, [user?._id, navigate, goTo])
   const fields = [
     {
       label: "Email",

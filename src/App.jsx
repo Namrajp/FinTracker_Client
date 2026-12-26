@@ -72,16 +72,17 @@ function App() {
 
   // toast.success("Wow so easy!"); // cause error app comp try to update before render
 
-  const { user } = useUser();
+  const { user, setUser } = useUser();
 
   useEffect(() => {
-    !user._id && updateUser()
-  }, [user._id])
+    !user?._id && updateUser()
+  }, [user?._id])
 
  
   const updateUser = async () => {
     const user = await  autoLogin()
-    // console.log(user);  
+    console.log(user);  
+    setUser(user);
   }
 
   return (

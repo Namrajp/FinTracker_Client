@@ -29,7 +29,7 @@ export const Header = () => {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ms-auto">
           {
-            user._id ? (
+            user?._id ? (
              <>
              <Nav.Link as={Link} to="/dashboard" className='nav-link'><TfiDashboard style={{ marginRight: 5+"px"}}/>Dashboard</Nav.Link>
             <Nav.Link as={Link} to="/transaction" className='nav-link'><TbTransactionBitcoin style={{ marginRight: 5+"px"}}/>Transaction</Nav.Link>
