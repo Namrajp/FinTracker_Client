@@ -1,12 +1,28 @@
 import Table from 'react-bootstrap/Table';
 import { useUser } from '../context/UserContext';
+import { FaPlus } from "react-icons/fa6";
+import { Button, Form } from "react-bootstrap";
 
 export const TransactionTable = () => {
   const { transactions } = useUser();
   console.log(transactions);
   
+  const balance = transactions.reduce((acc, t)=> {
+    return t.type?.toLowerCase() === "income" ? acc + t.amount : acc - t.amount;
+  }, 0)
    return (
-    <Table striped bordered hover>
+    <>
+
+    <div className='d-flex justify-content-between pt-3 mb-4'>
+      <div>{transactions.length} transaction(s) found!</div>
+      <div>
+        <Form.Control type="text" />
+      </div>
+      <div>
+        <Button><FaPlus /> Add new Transaction</Button>
+      </div>
+    </div>
+    <Table striped  hover>
       <thead>
         <tr>
           <th>#</th>
@@ -26,14 +42,14 @@ export const TransactionTable = () => {
           {
             t.type?.toLowerCase() === "expenses" && (<>
                         
-              <td>-$ {t.amount}</td>
+              <td className='out'>-$ {t.amount}</td>
               <td></td>
             </>
           )}
           {t.type?.toLowerCase() === "income" && (<>
                         
               <td></td>
-              <td>{t.amount}</td>
+              <td className='in'>{t.amount}</td>
             </>
           )}
 
@@ -55,11 +71,13 @@ export const TransactionTable = () => {
           <td></td>
           <td>$ 300</td>
         </tr> */}
-        {/* <tr className='fw-bold text-end'>
+        <tr className='fw-bold text-end'>
           <td colSpan={3}>Total Balance</td>
-          <td colSpan={2}>$ 3990</td>
-        </tr> */}
+          <td colSpan={2}>$ {balance}</td>
+        </tr>
       </tbody>
     </Table>
+
+    </>
   );
 }
