@@ -5,6 +5,7 @@ import { TransactionForm } from "../components/TransactionForm";
 import { TransactionTable } from "../components/TransactionTable";
 import { useUser } from "../context/UserContext";
 import { useEffect } from "react";
+import { CustomModel } from "../components/CustomModel";
 
 export const Transaction = () => {
   const { getTransactions } = useUser()
@@ -15,7 +16,9 @@ export const Transaction = () => {
     <Container className="p-5">
       <Row className="bg-dark p-5 rounded">
         <Col>
-           <TransactionForm />
+          <CustomModel>
+            <TransactionForm />
+          </CustomModel>
            <hr />
            <TransactionTable />
         </Col>

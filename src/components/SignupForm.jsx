@@ -63,7 +63,7 @@ export const SignupForm = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    console.log(form);
+    // console.log(form);
     const { confirmPassword, ...testRest } = form;
 
     if (confirmPassword != testRest.password) {

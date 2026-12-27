@@ -6,11 +6,11 @@ import { useEffect, useState } from 'react';
 
 export const TransactionTable = () => {
   const [ displayTran, setDisplayTran ] = useState([])
-  const { transactions } = useUser();
+  const { transactions, handleShow } = useUser();
   useEffect(()=> {
     setDisplayTran(transactions);
   }, [transactions])
-  console.log(transactions);
+  // console.log(transactions);
   
   const balance = displayTran.reduce((acc, t)=> {
     return t.type?.toLowerCase() === "income" ? acc + t.amount : acc - t.amount;
@@ -35,7 +35,7 @@ export const TransactionTable = () => {
         <Form.Control type="text" onChange={handleOnSearch}/>
       </div>
       <div>
-        <Button><FaPlus /> Add new Transaction</Button>
+        <Button onClick={handleShow}><FaPlus /> Add new Transaction</Button>
       </div>
     </div>
     <Table striped  hover>

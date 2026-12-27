@@ -6,6 +6,10 @@ export const UserContext = createContext(null)
 
 export const UserProvider = ({ children }) => {
     const [user, setUser] = useState({})
+      const [show, setShow] = useState(false);
+
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
     const [transactions, setTransactions] = useState([])
 
     const getTransactions = async() => {
@@ -19,7 +23,7 @@ export const UserProvider = ({ children }) => {
         status === "success" && setTransactions(transactions)
     }
 return (
-        <UserContext.Provider value={{ user, setUser, transactions, getTransactions}}>
+        <UserContext.Provider value={{ user, setUser, transactions, getTransactions, show, setShow, handleClose, handleShow}}>
             { children }
         </UserContext.Provider>
 )

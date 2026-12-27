@@ -15,7 +15,7 @@ const initialState = {
 
 export const TransactionForm = () => {
       const { form, setForm, handleChange} = useForm({initialState})
-      const { getTransactions } = useUser()
+      const { getTransactions, handleClose } = useUser()
     const fields = [
 
     {
@@ -58,6 +58,7 @@ export const TransactionForm = () => {
     if (status === 'success') {
     setForm(initialState)
     getTransactions()
+    handleClose()
     }
 
 
