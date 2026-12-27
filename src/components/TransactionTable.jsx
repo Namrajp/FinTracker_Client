@@ -2,21 +2,37 @@ import Table from 'react-bootstrap/Table';
 import { useUser } from '../context/UserContext';
 import { FaPlus } from "react-icons/fa6";
 import { Button, Form } from "react-bootstrap";
+import { useEffect, useState } from 'react';
 
 export const TransactionTable = () => {
+  const [ displayTran, setDisplayTran ] = useState([])
   const { transactions } = useUser();
+  useEffect(()=> {
+    setDisplayTran(transactions);
+  }, [transactions])
   console.log(transactions);
   
-  const balance = transactions.reduce((acc, t)=> {
+  const balance = displayTran.reduce((acc, t)=> {
     return t.type?.toLowerCase() === "income" ? acc + t.amount : acc - t.amount;
   }, 0)
+
+  const handleOnSearch = e => {
+    const { value } = e.target;
+    // console.log(value);
+    const filteredArg = transactions.filter(({title}) => {
+      return title.toLowerCase().includes(value.toLowerCase());
+    });
+
+    setDisplayTran(filteredArg);
+    
+  }
    return (
     <>
 
     <div className='d-flex justify-content-between pt-3 mb-4'>
-      <div>{transactions.length} transaction(s) found!</div>
+      <div>{displayTran.length} transaction(s) found!</div>
       <div>
-        <Form.Control type="text" />
+        <Form.Control type="text" onChange={handleOnSearch}/>
       </div>
       <div>
         <Button><FaPlus /> Add new Transaction</Button>
@@ -33,7 +49,7 @@ export const TransactionTable = () => {
         </tr>
       </thead>
       <tbody>
-      {transactions.length > 0 && transactions.map((t, i) => (
+      {displayTran.length > 0 && displayTran.map((t, i) => (
 
         <tr key={t._id}>
           <td>{i + 1}</td>
