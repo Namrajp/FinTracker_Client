@@ -4,6 +4,7 @@ import { CustomInput } from './CustomInput';
 import useForm from '../hooks/useForm';
 import { postNewTransaction } from '../helpers/axiosHelper';
 import {toast} from 'react-toastify';
+import { useUser } from '../context/UserContext';
 
 const initialState = {
     type: "",
@@ -14,7 +15,7 @@ const initialState = {
 
 export const TransactionForm = () => {
       const { form, setForm, handleChange} = useForm({initialState})
-
+      const { getTransactions } = useUser()
     const fields = [
 
     {
@@ -47,26 +48,19 @@ export const TransactionForm = () => {
    const handleSubmit = async (event) => {
     event.preventDefault();
     // console.log(form);'
-    // const pending = await postNewTransaction(form);
-    // toast.promise(pending, {
-    //   pending: "please wait ...",
-    // })
-    const {status, message} = await postNewTransaction(form);
+    const pending =  postNewTransaction(form);
+    toast.promise(pending, {
+      pending: "please wait ...",
+    })
+    const {status, message} = await pending;
     toast[status](message)
 
-    status === 'success' && setForm(initialState)
-    // const response = await fetch("POST http://localhost:8000/api/v1/transactions", {
-    //   Method: "POST",
-    //   headers: {
-    //      'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFzaEBhc2guY29tIiwiaWF0IjoxNzk3OTk0MzUyLCJleHAiOjE3OTc5OTc5NTJ9.cX_8DVtHfFhwa1SxhKBf58-TejIQvtoh43viUFTpUsg'
-    //   },
-    //   body: formData
+    if (status === 'success') {
+    setForm(initialState)
+    getTransactions()
+    }
 
-    // })
-    // const data = response.json();
-    // alert(data);
-    // TODO: call the function to fetch all transaction in future
-    
+
    }
   return (
 
